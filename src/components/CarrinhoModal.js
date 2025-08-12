@@ -1,9 +1,7 @@
-import React from 'react';
-import './CarrinhoModal.css';
+import React from "react";
+import "./CarrinhoModal.css";
 
 function CarrinhoModal({ carrinho, onFechar, onRemoverItem }) {
-  const total = carrinho.reduce((soma, item) => soma + item.preco, 0);
-
   return (
     <div className="modal-overlay">
       <div className="modal-content">
@@ -12,15 +10,14 @@ function CarrinhoModal({ carrinho, onFechar, onRemoverItem }) {
           <p>Seu carrinho está vazio.</p>
         ) : (
           <ul>
-            {carrinho.map((item, index) => (
-              <li key={index}>
-                {item.nome} - R$ {item.preco.toFixed(2)}{' '}
-                <button onClick={() => onRemoverItem(index)}>Remover</button>
+            {carrinho.map((item, idx) => (
+              <li key={idx}>
+                {item.nome} - R$ {item.preco.toFixed(2)}
+                <button onClick={() => onRemoverItem(idx)}>Remover</button>
               </li>
             ))}
           </ul>
         )}
-        <p><strong>Total:</strong> R$ {total.toFixed(2)}</p>
         <button onClick={onFechar}>Fechar</button>
       </div>
     </div>
